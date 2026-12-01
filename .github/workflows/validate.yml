@@ -1,0 +1,18 @@
+name: Validate MALL
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compile MALL modules
+        run: python -m py_compile launcher.py mall_web.py buildpack_manager.py

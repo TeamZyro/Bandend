@@ -1,0 +1,2 @@
+# MALL launcher uses Python standard library only.
+# Dependencies for each remote project are installed in that Dyno's own venv.
